@@ -26,77 +26,125 @@ const Projects = () => {
     setSelectedProject(null);
     setIsModalOpen(false);
   };
-  const projects = [
-    {
-      title: "AI Solutions",
-      description:
-        "AI-Solutions offers cutting-edge virtual assistant and prototyping solutions powered by artificial intelligence to enhance digital employee experiences.The product detail page showcases comprehensive specifications, customer testimonials, and includes a Schedule Demo form for interested customers to request personalized demonstrations.",
-      tech: ["React", "vite", "Django", "SQLite"],
-      category: "Enterprise AI / SaaS",
-      status: "Deployed (Enterprise)",
-      images: ["/images/projects/ai-solutions-1.png"],
-      demoUrl: "https://ai-solutions-ten.vercel.app/",
-      githubUrl: "https://github.com/MIMIIKK/ai-solutions",
-      features: [
-        "AI-driven virtual assistant for personalized user experiences",
-        "Prototyping tools for rapid development and testing",
-        "Integration with popular messaging platforms",
-        "Comprehensive analytics dashboard for performance tracking",
-      ],
-    },
-    {
-      title: "MealMate App",
-      description:
-        "Full-stack app for meal planning using Kotlin & Room database. Features include recipe management, nutritional analysis, and grocery list generation.",
-      images: ["images/projects/mealmate.png"],
-      tech: ["Kotlin", "Room", "Firebase"],
-      category: "Mobile App / HealthTech",
-      status: "Completed & Published",
-      demoUrl: "https://MealMateAPP.vercel.app",
-      githubUrl: "https://github.com/MIMIIKK/MealMate.git",
-      features: [
-        "Recipe management with user-friendly interface",
-        "Nutritional analysis for healthy meal planning",
-        "Grocery list generation based on selected recipes",
-        "Integration with external APIs for recipe suggestions",
-      ],
-    },
-    {
-      title: "Tourism Recommendation Chatbot",
-      description:
-        "Tourism Recommendation Chatbot, an AI-powered chatbot that suggests sustainable travel destinations using hybrid recommendation algorithms and natural language processing.",
-      images: ["images/projects/chatbot.png"],
-      tech: ["Python", "Pandas", "Scikit-learn", "numpy"],
-      category: "AI Chatbot / TourismTech",
-      status: "Research Prototype (Completed)",
-      demoUrl: "https://tourism-recommendation-chatbot.vercel.app",
-      githubUrl:
-        "https://github.com/MIMIIKK/Tourism-Recommendation-Chatbot.git",
-      features: [
-        "AI-driven destination suggestions based on user preferences",
-        "Natural language processing for intuitive user interactions",
-        "Integration with travel APIs for real-time information",
-        "Sustainability-focused recommendations",
-      ],
-    },
-    {
-      title: "N G A U",
-      description:
-        "NGAU.store is a culturally-rooted eCommerce platform celebrating Magar traditions, organic products, and handmade crafts. Built with React + Vite and Django REST Framework, it features a secure, role-based user registration system and a responsive, minimalistic design.",
-      images: ["images/projects/ngau.png"],
-      tech: ["Django", "React", "JavaScript", "Bootstrap", "Vite"],
-      category: "E-commerce / CulturalTech",
-      status: "In Development",
-      demoUrl: "https://ngau-red.vercel.app",
-      githubUrl: "https://github.com/MIMIIKK/ngau.store.git",
-      features: [
-        "Culturally-rooted product listings",
-        "Secure, role-based user registration",
-        "Responsive design for mobile and desktop",
-        "Integration with payment gateways",
-      ],
-    },
-  ];
+  
+const projects = [
+  {
+    title: "Lumniscate",
+    description:
+      "A configurable business software marketplace where businesses can explore software solutions, configure packages, customize features, and request implementation.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "Supabase",
+      "PostgreSQL",
+    ],
+    category: "Software Marketplace / Full Stack",
+    status: "Active Development",
+    images: [],
+    demoUrl: "https://lumniscate.vercel.app",
+    features: [
+      "Configurable business software catalogue",
+      "Dynamic packages, add-ons and pricing engine",
+      "Interactive software demonstrations",
+      "Custom software request and configuration workflow",
+      "Supabase storage and backend API integration",
+    ],
+  },
+  {
+    title: "Hospital Management System",
+    description:
+      "A hospital management platform with staff authentication, role-based access and a PostgreSQL-backed architecture, migrated from SQLite to Supabase.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Supabase",
+      "Alembic",
+      "Docker",
+    ],
+    category: "Healthcare / Backend Engineering",
+    status: "In Development",
+    images: [],
+    features: [
+      "Staff authentication and role management",
+      "Supabase PostgreSQL integration",
+      "Database schema migrations with Alembic",
+      "Dockerized application services",
+      "Database-backed staff account management",
+    ],
+  },
+  {
+    title: "Payment Integration Lab",
+    description:
+      "A payment integration project focused on reliable transaction processing, eSewa sandbox integration, secure callback verification and idempotent payment operations.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+      "eSewa",
+    ],
+    category: "FinTech / API Engineering",
+    status: "Tested Prototype",
+    images: [],
+    features: [
+      "eSewa sandbox payment integration",
+      "Order and payment attempt management",
+      "Signed callback verification",
+      "Idempotent transaction processing",
+      "Automated test suite with 32 passing tests",
+    ],
+  },
+  {
+    title: "Restaurant POS System",
+    description:
+      "A restaurant operations and point-of-sale platform designed around a mobile-first workflow for table management, order processing, kitchen operations and staff authentication.",
+    tech: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Express",
+      "FastAPI",
+      "JWT",
+    ],
+    category: "Business Software / POS",
+    status: "In Development",
+    images: [],
+    features: [
+      "Owner and kitchen staff authentication",
+      "Role-based access control",
+      "Table and order management workflow",
+      "Mobile-first restaurant operations",
+      "Backend API integration",
+    ],
+  },
+  {
+    title: "NepalPay Municipal Billing",
+    description:
+      "A municipal QR payment architecture designed to connect centralized merchant payment processing with ward-level billing identification and subject-based payment records.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "Payment APIs",
+      "QR Payments",
+      "Database Design",
+    ],
+    category: "FinTech / CivicTech",
+    status: "Integration Planning",
+    images: [],
+    features: [
+      "Centralized merchant ID architecture",
+      "Ward-level payment identification",
+      "Subject and issue-based payment mapping",
+      "Municipal billing workflow design",
+    ],
+  },
+];
+
 
   return (
     <section id="projects" className="py-20 px-4">
