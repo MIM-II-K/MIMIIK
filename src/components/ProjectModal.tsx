@@ -1,8 +1,25 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Play, X } from "lucide-react";
-import { useState } from "react";
+
+import {
+  ExternalLink,
+  Github,
+  Play,
+  X,
+  Code2,
+  Layers3,
+} from "lucide-react";
+
+import { useEffect, useState } from "react";
 
 interface Project {
   title: string;
@@ -22,162 +39,249 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
+const ProjectModal = ({
+  project,
+  isOpen,
+  onClose,
+}: ProjectModalProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const images = project?.images?.filter(Boolean) ?? [];
+
+  // Reset image navigation whenever another project opens.
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentImageIndex(0);
+    }
+  }, [project?.title, isOpen]);
+
+  const openExternalLink = (url?: string) => {
+    if (!url) return;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   if (!project) return null;
 
-  const images =
-    project.images && project.images.length > 0
-      ? project.images
-      : ["https://via.placeholder.com/800x600?text=No+Preview+Available"];
-
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto gradient-glass border-border">
-        <DialogHeader>
-          <div className="flex items-start justify-between">
-            <div>
-              <DialogTitle className="text-2xl mb-2 gradient-primary bg-clip-text text-transparent">
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto gradient-glass border-border p-0">
+
+        {/* Header */}
+        <DialogHeader className="p-6 pb-2">
+          <div className="flex justify-between items-start gap-4">
+
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">
+                  {project.status}
+                </Badge>
+
+                <Badge variant="outline">
+                  {project.category}
+                </Badge>
+              </div>
+
+              <DialogTitle className="text-2xl md:text-3xl font-bold gradient-primary bg-clip-text text-transparent">
                 {project.title}
               </DialogTitle>
-              <DialogDescription className="text-base">
+
+              <DialogDescription className="text-sm md:text-base leading-relaxed max-w-3xl">
                 {project.description}
               </DialogDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={onClose}>
-              <X className="h-4 w-4" />
+
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onClose}
+              aria-label="Close project details"
+            >
+              <X className="h-5 w-5" />
             </Button>
+
           </div>
         </DialogHeader>
 
-        <div className="grid lg:grid-cols-2 gap-8 mt-6">
-          {/* Demo/Images Section */}
+        {/* Main Content */}
+        <div className="grid lg:grid-cols-2 gap-8 p-6 pt-4">
+
+          {/* Project Preview */}
           <div className="space-y-4">
-            <div className="relative group">
-              <div className="aspect-video bg-secondary rounded-lg overflow-hidden shadow-elegant">
+
+            <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-secondary">
+
+              {images.length > 0 ? (
                 <img
                   src={images[currentImageIndex]}
-                  alt={`${project.title} preview`}
-                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                  alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
-                {/* Overlay Play Button */}
-                {project.demoUrl && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Button
-                      variant="secondary"
-                      size="lg"
-                      className="glow-hover"
-                      onClick={() => window.open(project.demoUrl, "_blank")}
-                    >
-                      <Play className="mr-2 h-5 w-5" />
-                      Live Demo
-                    </Button>
-                  </div>
-                )}
-              </div>
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-background via-secondary to-background">
 
-              {/* Image Navigation */}
-              <div className="flex justify-center gap-2 mt-4">
+                  <div className="p-5 rounded-2xl border border-border bg-background/50">
+                    <Layers3 className="w-12 h-12 text-primary" />
+                  </div>
+
+                  <div className="text-center px-6">
+                    <h3 className="text-xl font-semibold">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Project preview is currently unavailable.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {project.tech.slice(0, 3).map((tech) => (
+                      <Badge key={tech} variant="outline">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+
+                </div>
+              )}
+
+            </div>
+
+            {/* Image Navigation */}
+            {images.length > 1 && (
+              <div className="flex justify-center gap-2">
                 {images.map((_, index) => (
                   <button
                     key={index}
+                    type="button"
+                    aria-label={`Show screenshot ${index + 1}`}
+                    aria-current={
+                      index === currentImageIndex ? "true" : undefined
+                    }
                     onClick={() => setCurrentImageIndex(index)}
-                    className={`w-3 h-3 rounded-full transition-all ${
+                    className={`h-2 rounded-full transition-all ${
                       index === currentImageIndex
-                        ? "bg-neon shadow-neon"
-                        : "bg-muted hover:bg-muted-foreground"
+                        ? "w-7 bg-primary"
+                        : "w-2 bg-muted-foreground/40 hover:bg-primary/60"
                     }`}
                   />
                 ))}
               </div>
-            </div>
+            )}
 
-            {/* Action Buttons */}
-            <div className="flex gap-3">
-              {project.demoUrl && (
-                <Button
-                  variant="default"
-                  className="flex-1 glow-hover"
-                  onClick={() => window.open(project.demoUrl, "_blank")}
-                >
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Live Demo
-                </Button>
-              )}
-              {project.githubUrl && (
-                <Button
-                  variant="outline"
-                  className="flex-1 glow-hover"
-                  onClick={() => window.open(project.githubUrl, "_blank")}
-                >
-                  <Github className="mr-2 h-4 w-4" />
-                  Source Code
-                </Button>
-              )}
-            </div>
+            {/* External Actions */}
+            {(project.demoUrl || project.githubUrl) && (
+              <div className="flex flex-wrap gap-3">
+
+                {project.demoUrl && (
+                  <Button
+                    className="flex-1 glow-hover"
+                    onClick={() => openExternalLink(project.demoUrl)}
+                  >
+                    <Play className="mr-2 h-4 w-4" />
+                    Live Demo
+                  </Button>
+                )}
+
+                {project.githubUrl && (
+                  <Button
+                    variant="outline"
+                    className="flex-1"
+                    onClick={() => openExternalLink(project.githubUrl)}
+                  >
+                    <Github className="mr-2 h-4 w-4" />
+                    Source Code
+                  </Button>
+                )}
+
+              </div>
+            )}
+
+            {!project.demoUrl && !project.githubUrl && (
+              <p className="text-sm text-muted-foreground text-center py-3">
+                Public demo and source repository are not available.
+              </p>
+            )}
+
           </div>
 
-          {/* Project Details */}
-          <div className="space-y-6">
-            {/* Status & Category */}
-            <div className="flex gap-3">
-              <Badge variant="secondary" className="text-neon border-neon/50">
-                {project.status}
-              </Badge>
-              <Badge variant="outline">{project.category}</Badge>
-            </div>
+          {/* Project Information */}
+          <div className="space-y-7">
 
-            {/* Tech Stack */}
-            <div>
-              <h4 className="font-semibold mb-3">Technologies Used</h4>
+            {/* Technology Stack */}
+            <section>
+              <div className="flex items-center gap-2 mb-4">
+                <Code2 className="w-5 h-5 text-primary" />
+
+                <h3 className="font-semibold text-lg">
+                  Technology Stack
+                </h3>
+              </div>
+
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((tech) => (
                   <Badge
                     key={tech}
                     variant="secondary"
-                    className="transition-all hover:bg-primary hover:text-primary-foreground hover:scale-105"
+                    className="px-3 py-1 transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
                     {tech}
                   </Badge>
                 ))}
               </div>
-            </div>
+            </section>
+
+            <div className="h-px bg-border" />
 
             {/* Key Features */}
-            <div>
-              <h4 className="font-semibold mb-3">Key Features</h4>
-              <ul className="space-y-2 text-muted-foreground">
-                {(project.features || [
-                  "Responsive design across all devices",
-                  "Real-time data synchronization",
-                  "Advanced security implementation",
-                  "Optimized performance and loading",
-                  "Comprehensive testing coverage",
-                ]).map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-neon rounded-full mt-2 flex-shrink-0 animate-pulse" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {project.features && project.features.length > 0 && (
+              <section>
+                <h3 className="font-semibold text-lg mb-4">
+                  Key Features
+                </h3>
 
-            {/* Project Stats */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="gradient-card p-4 rounded-lg border border-border">
-                <div className="text-2xl font-bold text-neon">98%</div>
-                <div className="text-sm text-muted-foreground">
-                  Performance Score
-                </div>
-              </div>
-              <div className="gradient-card p-4 rounded-lg border border-border">
-                <div className="text-2xl font-bold text-neon">5.0</div>
-                <div className="text-sm text-muted-foreground">User Rating</div>
-              </div>
-            </div>
+                <ul className="space-y-3">
+                  {project.features.map((feature, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start gap-3 text-sm text-muted-foreground"
+                    >
+                      <span className="w-1.5 h-1.5 mt-2 rounded-full bg-primary shrink-0" />
+
+                      <span className="leading-relaxed">
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <div className="h-px bg-border" />
+
+            {/* Project Classification */}
+            <section className="rounded-xl border border-border p-5 bg-secondary/30">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                Project Classification
+              </p>
+
+              <h4 className="font-semibold text-base">
+                {project.category}
+              </h4>
+
+              <p className="text-sm text-muted-foreground mt-2">
+                Development status: {project.status}
+              </p>
+            </section>
+
           </div>
         </div>
+
       </DialogContent>
     </Dialog>
   );
